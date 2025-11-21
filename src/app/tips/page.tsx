@@ -2,6 +2,8 @@ import GlitchText from '@/components/glitch-text';
 import { GlowingCard } from '@/components/ui/glowing-card';
 import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { KeyRound, ShieldAlert, Wifi, LockKeyhole, BookOpen, Network, Code2, Target } from 'lucide-react';
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import Image from "next/image";
 
 const tips = [
   {
@@ -47,24 +49,40 @@ const tips = [
 ];
 
 export default function TipsPage() {
+  const backgroundImage = PlaceHolderImages.find(p => p.id === "joker-mask-background");
   return (
-    <div className="py-8">
-      <GlitchText text="Cybersecurity Tips" className="text-4xl md:text-5xl font-headline mb-4 text-center" />
-      <p className="text-center text-lg text-foreground/70 mb-12 max-w-2xl mx-auto">
-        Simple, actionable advice to enhance your digital safety and start your journey into ethical hacking.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {tips.map((tip) => (
-          <GlowingCard key={tip.title}>
-            <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-              {tip.icon}
-              <CardTitle className="font-headline text-2xl text-accent">{tip.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground/80">{tip.content}</p>
-            </CardContent>
-          </GlowingCard>
-        ))}
+    <div className="relative min-h-[calc(100vh-10rem)] flex items-center justify-center overflow-hidden py-8">
+       {backgroundImage && (
+        <>
+          <Image
+            src={backgroundImage.imageUrl}
+            alt={backgroundImage.description}
+            fill
+            className="object-cover"
+            data-ai-hint={backgroundImage.imageHint}
+            priority
+          />
+          <div className="absolute inset-0 bg-black/80 z-0" />
+        </>
+      )}
+      <div className="relative z-10 w-full p-8 bg-card/50 backdrop-blur-sm rounded-lg border border-primary/20">
+        <GlitchText text="Cybersecurity Tips" className="text-4xl md:text-5xl font-headline mb-4 text-center" />
+        <p className="text-center text-lg text-foreground/70 mb-12 max-w-2xl mx-auto">
+          Simple, actionable advice to enhance your digital safety and start your journey into ethical hacking.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {tips.map((tip) => (
+            <GlowingCard key={tip.title}>
+              <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                {tip.icon}
+                <CardTitle className="font-headline text-2xl text-accent">{tip.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-foreground/80">{tip.content}</p>
+              </CardContent>
+            </GlowingCard>
+          ))}
+        </div>
       </div>
     </div>
   );

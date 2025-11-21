@@ -5,6 +5,12 @@
       "description": "A background image of a person at a computer with code on the screens in a dark room.",
       "imageUrl": "https://images.unsplash.com/photo-1547658719-da2b51169166?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoYWNrZXJ8ZW58MHx8fHwxNzYzNzA2ODgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "hacker computer"
+    },
+    {
+      "id": "joker-mask-background",
+      "description": "A background image of a person wearing a white joker mask, often associated with Anonymous.",
+      "imageUrl": "https://images.unsplash.com/photo-1508717272228-734e4f5d1b3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxndXklMjBmYXdrZXMlMjBtYXNrfGVufDB8fHx8MTc3MjE3MjAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anonymous mask"
     }
   ]
 }
