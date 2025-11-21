@@ -25,7 +25,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&family=VT323&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&family=VT323&display=swap"
           rel="stylesheet"
         />
       </head>

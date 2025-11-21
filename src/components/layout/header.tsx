@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { TerminalSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -22,8 +21,7 @@ export function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <TerminalSquare className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline text-lg">CyberShield Hub</span>
+            <span className="font-cursive text-4xl text-primary">Aalok</span>
           </Link>
         </div>
         <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">

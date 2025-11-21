@@ -20,6 +20,7 @@ export default {
         body: ['Inter', 'sans-serif'],
         headline: ['Space Grotesk', 'sans-serif'],
         code: ['VT323', 'monospace'],
+        cursive: ['Great Vibes', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',
