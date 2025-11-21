@@ -3,7 +3,7 @@ import Link from 'next/link';
 import GlitchText from '@/components/glitch-text';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import MatrixBackground from '@/components/matrix-background';
+import { MathExpressionBackground } from '@/components/math-expression-background';
 
 export default function Home() {
   const backgroundImage = PlaceHolderImages.find(p => p.id === "hacker-mask-background");
@@ -23,7 +23,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/60 z-0" />
         </>
       )}
-      <MatrixBackground />
+      <MathExpressionBackground />
       <div className="relative z-10 text-center p-4">
         <GlitchText text="Aalok" className="text-5xl md:text-7xl lg:text-8xl font-cursive tracking-wider" />
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline tracking-wider uppercase text-primary -mt-2 md:-mt-4">

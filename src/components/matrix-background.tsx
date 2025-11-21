@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 
-export const MatrixBackground = () => {
+const MatrixBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
