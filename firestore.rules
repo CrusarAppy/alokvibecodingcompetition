@@ -1,0 +1,87 @@
+/**
+ * Core Philosophy: This ruleset establishes a public-read model for content collections
+ * and a secure "dropbox" pattern for user submissions. The primary goal is to make
+ * informational content (`cyber_tips`, `cyber_tools`) widely accessible while ensuring
+ * that sensitive user submissions (`contact_form_submissions`) are write-only for clients
+ * and completely private from other users.
+ *
+ * Data Structure: The data is organized into three distinct, top-level collections:
+ * - /cyber_tips: Publicly readable cybersecurity tips.
+ * - /cyber_tools: Publicly readable cybersecurity tools.
+ * - /contact_form_submissions: A private collection for user-submitted contact forms.
+ *
+ * Key Security Decisions:
+ * - Public Content is Read-Only: `cyber_tips` and `cyber_tools` are readable by anyone,
+ *   including unauthenticated users. All write operations are disabled by default
+ *   pending the implementation of an admin role system.
+ * - Secure Dropbox: The `contact_form_submissions` collection allows anyone to create
+ *   a document but denies all read, update, and delete operations. This protects user
+ *   privacy by preventing submitted data from being viewed by other clients.
+ * - No User Ownership: The current data model does not include user-specific data or
+ *   ownership fields. As such, rules are not based on user authentication status for
+ *   most operations, prioritizing simplicity and public access where appropriate.
+ *
+ * Denormalization for Authorization: This principle is not currently applied, as the
+ * application logic does not require user-specific authorization checks.
+ *
+ * Structural Segregation: The rules leverage structural segregation effectively by placing
+ * public content and private submissions into separate top-level collections, allowing for
+ * simple, highly secure, and performant rules for each distinct use case.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for readability and reusability.
+    //function isSignedIn() {
+    //  return request.auth != null;
+    //}
+
+    /**
+     * @description Controls access to the collection of cybersecurity tips.
+     * @path /cyber_tips/{cyberTipId}
+     * @allow An unauthenticated user reading a specific tip: (get) /cyber_tips/some-tip-id.
+     * @deny Any user attempting to create a new tip: (create) /cyber_tips/new-tip-id.
+     * @principle Publicly readable data with writes restricted until an admin system is implemented.
+     */
+    match /cyber_tips/{cyberTipId} {
+      allow get: if true;
+      allow list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'CyberTip' entity is missing an 'ownerId' or 'authorId' field.
+      allow create: if false; // TODO: Add admin validation once an admin role system is implemented.
+      allow update: if false; // TODO: Add admin validation once an admin role system is implemented.
+      allow delete: if false; // TODO: Add admin validation once an admin role system is implemented.
+    }
+
+    /**
+     * @description Controls access to the collection of cybersecurity tools.
+     * @path /cyber_tools/{cyberToolId}
+     * @allow An anonymous user listing all available tools: (list) /cyber_tools.
+     * @deny Any user attempting to update an existing tool: (update) /cyber_tools/existing-tool-id.
+     * @principle Publicly readable data with writes restricted until an admin system is implemented.
+     */
+    match /cyber_tools/{cyberToolId} {
+      allow get: if true;
+      allow list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'CyberTool' entity is missing an 'ownerId' or 'authorId' field.
+      allow create: if false; // TODO: Add admin validation once an admin role system is implemented.
+      allow update: if false; // TODO: Add admin validation once an admin role system is implemented.
+      allow delete: if false; // TODO: Add admin validation once an admin role system is implemented.
+    }
+
+    /**
+     * @description Implements a secure "dropbox" for contact form submissions.
+     * @path /contact_form_submissions/{contactFormSubmissionId}
+     * @allow An unauthenticated user submitting a new contact form: (create) /contact_form_submissions/new-submission-id.
+     * @deny Any user trying to read a submission, even their own: (get) /contact_form_submissions/some-submission-id.
+     * @principle Enforces a write-once, read-never policy for clients to protect user privacy.
+     */
+    match /contact_form_submissions/{contactFormSubmissionId} {
+      allow create: if true;
+      allow get: if false;
+      allow list: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

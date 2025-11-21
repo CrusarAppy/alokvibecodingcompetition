@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "CyberTip": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CyberTip",
+      "type": "object",
+      "description": "Represents a cybersecurity tip.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CyberTip entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the cybersecurity tip."
+        },
+        "content": {
+          "type": "string",
+          "description": "Detailed explanation and advice for the cybersecurity tip."
+        },
+        "datePublished": {
+          "type": "string",
+          "description": "Date and time when the tip was published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "datePublished"
+      ]
+    },
+    "CyberTool": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CyberTool",
+      "type": "object",
+      "description": "Represents a cybersecurity tool.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CyberTool entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the cybersecurity tool."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the cybersecurity tool and its use."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category or type of cybersecurity tool (e.g., network scanner, packet analyzer)."
+        },
+        "link": {
+          "type": "string",
+          "description": "URL to the official website or download page of the tool.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "link"
+      ]
+    },
+    "ContactFormSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactFormSubmission",
+      "type": "object",
+      "description": "Represents a user's submission via the contact form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactFormSubmission entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the user submitting the form."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user submitting the form.",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "Message content submitted by the user."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Date and time when the form was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "message",
+        "submissionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/cyber_tips/{cyberTipId}",
+        "definition": {
+          "entityName": "CyberTip",
+          "schema": {
+            "$ref": "#/backend/entities/CyberTip"
+          },
+          "description": "Collection of cybersecurity tips. Each document represents a single cyber tip.",
+          "params": [
+            {
+              "name": "cyberTipId",
+              "description": "Unique identifier for the cyber tip."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cyber_tools/{cyberToolId}",
+        "definition": {
+          "entityName": "CyberTool",
+          "schema": {
+            "$ref": "#/backend/entities/CyberTool"
+          },
+          "description": "Collection of cybersecurity tools. Each document represents a single tool.",
+          "params": [
+            {
+              "name": "cyberToolId",
+              "description": "Unique identifier for the cyber tool."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contact_form_submissions/{contactFormSubmissionId}",
+        "definition": {
+          "entityName": "ContactFormSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactFormSubmission"
+          },
+          "description": "Collection of contact form submissions. Each document represents a single submission.",
+          "params": [
+            {
+              "name": "contactFormSubmissionId",
+              "description": "Unique identifier for the contact form submission."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to store cybersecurity tips, cybersecurity tools, and contact form submissions. The structure prioritizes simplicity and clarity, especially in the context of security rules. It uses Structural Segregation to ensure each collection has a homogeneous security posture. No authorization dependence is required for this application as there is no concept of user roles or ownership. The data is largely public, with the only potential constraint being who can create/edit the data, but that is not captured in the current schema. The design anticipates future evolution for access control (such as admin roles). Contact form submissions are stored in a separate collection, easily manageable by backend admins."
+  }
+}
