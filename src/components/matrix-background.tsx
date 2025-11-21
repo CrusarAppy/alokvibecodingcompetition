@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 
-const MatrixBackground = () => {
+export const MatrixBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const MatrixBackground = () => {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = '#00FF66'; // Neon Green
+      ctx.fillStyle = 'hsl(var(--primary))';
       ctx.font = '15pt monospace';
 
       columns.forEach((y, i) => {
@@ -58,7 +58,7 @@ const MatrixBackground = () => {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full z-0" />;
+  return <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full z-0 opacity-20" />;
 };
 
 export default MatrixBackground;
