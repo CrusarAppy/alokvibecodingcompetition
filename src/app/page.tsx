@@ -15,9 +15,9 @@ export default function Home() {
       />
       <div className="absolute inset-0 bg-black/70" />
       <div className="relative z-10 text-center p-4">
-        <GlitchText text="Cyber Shield" className="text-5xl md:text-7xl lg:text-8xl font-headline tracking-wider uppercase" />
+        <GlitchText text="Aalok" className="text-5xl md:text-7xl lg:text-8xl font-cursive tracking-wider" />
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline tracking-wider uppercase text-primary -mt-2 md:-mt-4">
-          Ethical Hacking Hub
+          Hacking Hub
         </h1>
         <p className="mt-4 text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto">
           Learn Cybersecurity. Think Like a Hacker. Protect the Web.

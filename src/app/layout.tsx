@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 
 export const metadata: Metadata = {
-  title: 'CyberShield Hub',
+  title: 'Aalok Hacking Hub',
   description: 'Learn Cybersecurity. Think Like a Hacker. Protect the Web.',
 };
 
