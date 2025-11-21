@@ -22,7 +22,7 @@ export function SignUpForm() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const auth = useAuth();
-  const { user } = useUser();
+  const { user, userError } = useUser();
   const router = useRouter();
 
   useEffect(() => {
@@ -31,6 +31,17 @@ export function SignUpForm() {
     }
   }, [user, router]);
   
+  useEffect(() => {
+    if (userError) {
+      toast({
+        variant: 'destructive',
+        title: 'Sign Up Failed',
+        description: 'This email may already be in use or is invalid. Please try again.',
+      });
+      setIsSubmitting(false);
+    }
+  }, [userError, toast]);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -41,21 +52,11 @@ export function SignUpForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    try {
-      initiateEmailSignUp(auth, values.email, values.password);
-      toast({
-        title: 'Account Created',
-        description: "We're signing you in. You will be redirected shortly.",
-      });
-    } catch (error: any) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Something went wrong. Please try again.',
-      });
-       setIsSubmitting(false);
-    }
+    initiateEmailSignUp(auth, values.email, values.password);
+    toast({
+      title: 'Account Created',
+      description: "We're signing you in. You will be redirected shortly.",
+    });
   }
 
   return (

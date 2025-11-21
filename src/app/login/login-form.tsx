@@ -21,7 +21,7 @@ export function LoginForm() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const auth = useAuth();
-  const { user } = useUser();
+  const { user, userError } = useUser();
   const router = useRouter();
 
   useEffect(() => {
@@ -29,6 +29,17 @@ export function LoginForm() {
       router.push('/');
     }
   }, [user, router]);
+
+  useEffect(() => {
+    if (userError) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'The email or password you entered is incorrect. Please try again.',
+      });
+      setIsSubmitting(false);
+    }
+  }, [userError, toast]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -40,22 +51,12 @@ export function LoginForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    try {
-      initiateEmailSignIn(auth, values.email, values.password);
-      // Non-blocking, so we don't await. We just show a toast and let the listener redirect.
-      toast({
-        title: 'Logging In...',
-        description: 'You will be redirected shortly.',
-      });
-    } catch (error: any) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Something went wrong. Please try again.',
-      });
-      setIsSubmitting(false);
-    }
+    initiateEmailSignIn(auth, values.email, values.password);
+    // Non-blocking, so we don't await. We just show a toast and let the listener redirect.
+    toast({
+      title: 'Logging In...',
+      description: 'You will be redirected shortly.',
+    });
   }
 
   return (
