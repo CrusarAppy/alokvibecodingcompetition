@@ -1,28 +1,11 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import GlitchText from '@/components/glitch-text';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MathExpressionBackground } from '@/components/math-expression-background';
 
 export default function Home() {
-  const backgroundImage = PlaceHolderImages.find(p => p.id === "hacker-mask-background");
-
   return (
     <div className="relative min-h-[calc(100vh-10rem)] flex items-center justify-center overflow-hidden">
-      {backgroundImage && (
-        <>
-          <Image
-            src={backgroundImage.imageUrl}
-            alt={backgroundImage.description}
-            fill
-            className="object-cover"
-            data-ai-hint={backgroundImage.imageHint}
-            priority
-          />
-          <div className="absolute inset-0 bg-black/60 z-0" />
-        </>
-      )}
       <MathExpressionBackground />
       <div className="relative z-10 text-center p-4">
         <GlitchText text="Aalok" className="text-5xl md:text-7xl lg:text-8xl font-cursive tracking-wider" />
